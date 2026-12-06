@@ -1,0 +1,15 @@
+We study Loop today.
+while - it checks the condition until the condition is true it keeps repeating and when it become false it stops.
+during this we have to increment the value of the variable so that it will not become infinite loop.
+
+for loop repeates once fore every number in range. range can be like range(5) it will repeat 5 times. 
+range(2,5) starts printing from 2 to 4 as 5 is not included.
+range(2,10,2) starts printing from 2 to 9 with jump of 2.
+
+accumulator =
+
+local variable if declared inside the loop or function it cannot be accessed outside the loop or function.
+thats why we need to use it outside the scope to prevent the error.
+
+While true is infinite loop until the try and accept statement is true. its mostly used in 
+menu or game shoing scren to keep the program running.

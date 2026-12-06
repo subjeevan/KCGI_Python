@@ -1,0 +1,7 @@
+ticket_id,film_id,viewer_name,seats,show_date,note
+    1,1,Sakura Lim,6,2027-01-25,Need wheelchair space
+    2,3,Ana Wong,5,2027-02-14,
+3,5,Takumi Demir,1,2027-03-01,Aisle seat please
+4,18,Nina Aziz,2,2027-03-09,Coming with kids
+5,1,Hana Santos,2,2027-03-13,
+6,13,Raj Chen,2,2027-03-28,
