@@ -1,21 +1,23 @@
 # Increment 0 – Starlight Cinema.
+# Film class: stores information about each film
 class Film:
+        # Constructor: initializes film details
     def __init__(self,film_id,kind,film_title,movie_type,runtime_min,audience_score,now_showing):
         self.film_id=film_id
         self.kind=kind
-        self.film=film_title
+        self.film_title=film_title
         self.movie_type=movie_type
         self._runtime_min=runtime_min
         self.audience_score=audience_score
         self.now_showing=now_showing
-       
+    # Returns film information as a formatted string   
     def __str__(self):
         now_showing=self.now_showing
         if now_showing==True:
-            return "Now showing"
+            now_showing= "Now showing"
         else:
-            return "Coming soon"
-  
+            now_showing= "Coming soon"
+        return f"ID: {self.film_id} | {self.kind} | {self.film_title} | {self.movie_type} | {self._runtime_min} min | Score: {self.audience_score} | {now_showing}|"
     def get_runtime(self):
         return self._runtime_min
 
@@ -33,24 +35,9 @@ class Film3d(Film):
     def __str__(self):
         return super().__str__() + f" Glass type {self.glasses_type}"
 
-# movie=Film(1,"3D","Avatar","Avatar: The Way of Water",112,82,True)   
-# print(movie)
-# # menu part
-# try:
-#     # code for menu and stuff
-#     movie1=Film3d(1,"3D","Avatar","Action",12,82,True,"Polarized")   
-    
-
-# except ValueError as e:
-#     # catch whatever error here
-#     print(f"Error: {e}")
-#     print("Oh no, anyway")
-
-# print(f"{movie1}")
-
 class Ticket:
     def __init__(self,ticket_id,film_id,viewer_name,seats,show_date,note):
-        self.ticket=ticket_id
+        self.ticket_id=ticket_id
         self.film_id=film_id
         self.viewer_name=viewer_name
         self.seats=seats
@@ -58,8 +45,7 @@ class Ticket:
         self.note=note
 
     def __str__(self):
-        return self
-
+        return f"Ticket ID: {self.ticket_id} | Film ID: {self.film_id} | Viewer: {self.viewer_name} | Seats: {self.seats} | Date: {self.show_date} | Note: {self.note}"
 
 def get_int(prompt,low,high):
         while True:
@@ -72,7 +58,6 @@ def get_int(prompt,low,high):
             except ValueError:
                 print("Please enter Whole number")
 
-number=get_int("enter number",1,4)
 def get_float(prmopt,low,high):
     while True:
         try:
@@ -84,9 +69,6 @@ def get_float(prmopt,low,high):
         except:
             print("Please Enter a number")
 
-# number=get_float("enter number",1,4)
-# print(number)
-
 def get_text(prompt,min_len,max_len):
     while True:
             text=input(prompt).strip()
@@ -95,9 +77,6 @@ def get_text(prompt,min_len,max_len):
             else:
                 return text
 
-
-# text=get_text("Enter Text", 1,10)
-# print(text)
 films = [
     Film3d(1,"3d", "Little Cloud", "Animation", 84, 3.2, True, "Premium"),
     Film(2,"item", "Kite Kingdom", "Animation", 175, 3.2, True),
@@ -114,7 +93,7 @@ print ("""
 1. List all items   
 2. Show by id
 3. Add an item
-4. Change the amount
+4. Change the runtime of an item
 5. List the records of an item
 0. Quit
 """)
@@ -124,4 +103,30 @@ while True:
     if choose==0:
         break
     elif choose==1:
-        print("you choose Liste all item")
+        for film in films:
+            print (film)
+    elif choose==2:
+        length=len(films)
+        id = get_int("Item id to show details: ",1,length)     
+        film = films[id-1]
+        print(film)  
+    elif choose==3:
+        print("Work in progress...")
+        
+    elif choose==4:
+        length=len(films)
+        id=get_int("Item id to change runtime: ",1,length)
+        film = films[id-1]
+        print(f"Current runtime: {film.get_runtime()}")
+        try :
+            new=int(input("Enter new runtime (70-180 minutes): "))
+            film.set_runtime(new)
+            print(f"New runtime: {film.get_runtime()}")
+        except ValueError as e:
+            print(f"Error: {e}")
+    elif choose==5:
+        for ticket in tickets:
+            print(ticket)
+    elif choose==0:
+        break
+print("Goodbye!")
