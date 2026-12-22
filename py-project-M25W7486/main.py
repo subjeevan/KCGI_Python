@@ -54,7 +54,8 @@ def main():
             try :
                 new=int(input("Enter new runtime (70-180 minutes): "))
                 film.set_runtime(new)
-                print(f"New runtime: {film.get_runtime()}")
+                print(f"New runtime: {film.get_runtime()}") # saves this in memory
+                storage.save_items(film)       # takes st 
             except ValueError as e:
                 print(f"Error: {e}")
         elif choose==5:

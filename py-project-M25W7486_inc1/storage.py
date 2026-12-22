@@ -7,7 +7,7 @@ DATA_DIR = Path(__file__).resolve().parent # Absolute path to the folder contain
 # print (DATA_DIR)
 itemscsvfile = DATA_DIR / "data/items.csv"  # This adds relative parts to make the full CSV path
 ticketscsvfile = DATA_DIR / "data/records.csv"
-films = []
+films = []      #films = [film1, film2, film3]
 tickets = []
 # when Load items is called, it reads from the CSV file into the films list
 def load_items():
@@ -50,9 +50,9 @@ def save_items(items):
     with open(itemscsvfile,"w",newline="",encoding="utf-8") as file:
         fieldnames=["film_id","kind","film_title","movie_type","runtime_min","audience_score","now_showing","glasses_type"]
         writer=csv.DictWriter(file, fieldnames) # it configure the write object with destination and the column name
-        writer.writeheader() # it writes the columnhead, gets 
-        for item in items:
-            writer.writerow(item.to_row())
+        writer.writeheader() # Its creates header
+        for item in items:      #data received as argument in items passed one by one to item
+            writer.writerow(item.to_row())      #takes films[0] and write
 
 def save_records(records):
     with open(ticketscsvfile,"w",newline="",encoding="utf-8") as file:
