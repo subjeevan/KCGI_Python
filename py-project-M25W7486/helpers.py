@@ -1,4 +1,4 @@
-
+# This is Helper file which has reusable functions for input validation 
 def get_int(prompt,low,high):
         while True:
             try:

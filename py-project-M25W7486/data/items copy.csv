@@ -1,0 +1,21 @@
+film_id,kind,film_title,movie_type,runtime_min,audience_score,now_showing,glasses_type
+1,3d,Little Cloud,Animation,84,3.2,True,Premium
+2,item,Kite Kingdom,Animation,175,3.2,True,
+3,item,The Quiet Piano,Drama,130,3.3,True,
+4,item,Two Rivers,Drama,166,4.9,False,
+5,item,My Neighbor the Chef,Comedy,106,3.5,True,
+6,item,A Small Kitchen,Drama,128,4.4,False,
+7,item,The Lost Umbrella,Comedy,111,4.3,True,
+8,3d,Ice Planet,Documentary,158,4.4,False,Premium
+9,item,Office Pets,Comedy,144,2.1,False,
+10,item,Letters to Spring,Drama,110,3.9,False,
+11,item,Night Runner,Action,75,3.7,True,
+12,3d,Wild Rivers,Documentary,158,4.2,True,Premium
+13,item,Robots in the Garden,Animation,102,3.8,True,
+14,3d,Steel Harbor,Action,131,2.2,True,Basic
+15,item,Grandpa Goes Viral,Comedy,176,4.0,True,
+16,3d,The Paper Fox,Animation,92,5.0,True,Basic
+17,item,Wrong Bus Home,Comedy,95,4.2,False,
+18,3d,Thunder Highway,Action,157,5.0,True,Kids
+19,item,After the Rain,Drama,162,3.6,True,
+20,item,Ocean Lantern,Animation,74,2.6,True,

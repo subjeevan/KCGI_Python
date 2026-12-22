@@ -1,65 +1,69 @@
 import csv
+from pathlib import Path
 from models import Film, Film3d, Ticket
-csvfile="./data/items.csv"
-
+# Here we define the csv file path as variable and first create empty lists for films and tickets. 
+# itemscsvfile="./data/items.csv" # this is relative path and doesnt work if we run programm from diffeernt location
+DATA_DIR = Path(__file__).resolve().parent # Absolute path to the folder containing storage.py saves in datadir
+# print (DATA_DIR)
+itemscsvfile = DATA_DIR / "data/items.csv"  # This adds relative parts to make the full CSV path
+ticketscsvfile = DATA_DIR / "data/records.csv"
 films = []
 tickets = []
+# when Load items is called, it reads from the CSV file into the films list
 def load_items():
     try:
-        with open(csvfile,"r",newline="",encoding="utf-8") as file:
-            data= csv.DictReader(file)
-            for row in data:
-                film_id=row["film_id"]
+        with open(itemscsvfile,"r",newline="",encoding="utf-8") as file:
+            data= csv.DictReader(file)  #reads each csv row and takes all as string
+            for row in data:    # one by one data is loaded in row and below we change datatype to appropirate one
+                film_id=int(row["film_id"]) #
                 kind=row["kind"]
                 film_title=row["film_title"]
                 movie_type=row["movie_type"]
-                runtime_min=int(row["runtime_min"])
+                runtime_min=int(row["runtime_min"]) # change data type to integer
                 audience_score=float(row["audience_score"])
                 now_showing=row["now_showing"].lower()=="true"
-                if kind=="3D":
+                if kind.lower()=="3d":
                     glasses_type=row["glasses_type"]
                     film=Film3d(film_id,kind,film_title,movie_type,runtime_min,audience_score,now_showing,glasses_type)
                 else:
                     film=Film(film_id,kind,film_title,movie_type,runtime_min,audience_score,now_showing)
-                films.append(film)
+                films.append(film)  
     except FileNotFoundError:
-        print(f"{csvfile}not found. Starting with no items.")  
+        print(f"{itemscsvfile} not found. Starting with no items.")  
 def load_records():
     try:
-        with open(csvfile,"r",newline="",encoding="utf-8") as file:
+        with open(ticketscsvfile,"r",newline="",encoding="utf-8") as file:
             data= csv.DictReader(file)
             for row in data:
-                ticket_id=row["ticket_id"]
-                film_id=row["film_id"]
+                ticket_id=int(row["ticket_id"])
+                film_id=int(row["film_id"])
                 viewer_name=row["viewer_name"]
-            seats=int(row["seats"])
-            show_date=row["show_date"]
-            note=row["note"]
-            ticket=Ticket(ticket_id,film_id,viewer_name,seats,show_date,note)
-            tickets.append(ticket)
+                seats=int(row["seats"])
+                show_date=row["show_date"]
+                note=row["note"]
+                ticket=Ticket(ticket_id,film_id,viewer_name,seats,show_date,note)
+                tickets.append(ticket)
     except FileNotFoundError:
-        print(f"{csvfile}not found. Starting with no records.")  
+        print(f"{ticketscsvfile} not found. Starting with no records.")  
 
 def save_items(items):
-    with open(csvfile,"w",newline="",encoding="utf-8") as file:
+    with open(itemscsvfile,"w",newline="",encoding="utf-8") as file:
         fieldnames=["film_id","kind","film_title","movie_type","runtime_min","audience_score","now_showing","glasses_type"]
-        writer=csv.DictWriter(file,fieldnames=fieldnames)
-        writer.writeheader()
+        writer=csv.DictWriter(file, fieldnames) # it configure the write object with destination and the column name
+        writer.writeheader() # it writes the columnhead, gets 
         for item in items:
-            if isinstance(item,Film3d):
-                writer.writerow({"film_id":item.film_id,"kind":item.kind,"film_title":item.film_title,"movie_type":item.movie_type,"runtime_min":item._runtime_min,"audience_score":item.audience_score,"now_showing":item.now_showing,"glasses_type":item.glasses_type})
-            else:
-                writer.writerow({"film_id":item.film_id,"kind":item.kind,"film_title":item.film_title,"movie_type":item.movie_type,"runtime_min":item._runtime_min,"audience_score":item.audience_score,"now_showing":item.now_showing})
+            writer.writerow(item.to_row())
 
 def save_records(records):
-    with open(csvfile,"w",newline="",encoding="utf-8") as file:
+    with open(ticketscsvfile,"w",newline="",encoding="utf-8") as file:
         fieldnames=["ticket_id","film_id","viewer_name","seats","show_date","note"]
         writer=csv.DictWriter(file,fieldnames=fieldnames)
         writer.writeheader()
         for record in records:
-            writer.writerow({"ticket_id":record.ticket_id,"film_id":record.film_id,"viewer_name":record.viewer_name,"seats":record.seats,"show_date":record.show_date,"note":record.note})
+            writer.writerow(record.to_row())
 
 # load_items()
 # for film in films:
 #     print(film)
-# print(films[0].film_title)
+
+# load_items()

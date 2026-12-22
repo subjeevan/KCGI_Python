@@ -26,12 +26,30 @@ class Film:
             raise ValueError("Runtime must be within 70 to 180 (minutes)")
         else:
             self._runtime_min=new_runtime
+# it is needed to convert object into dictionaryu so that dictwriter can write. it is used inside 
+#save_items or records
+    def to_row(self):   
+        return {
+            "film_id": self.film_id,
+            "kind": self.kind,
+            "film_title": self.film_title,
+            "movie_type": self.movie_type,
+            "runtime_min": self._runtime_min,
+            "audience_score": self.audience_score,
+            "now_showing": self.now_showing,
+            "glasses_type": ""
+        }
+
 
 class Film3d(Film):
     def __init__(self,film_id,kind,film_title,movie_type,runtime_min,audience_score,now_showing,glasses_type):
         super().__init__(film_id,kind,film_title,movie_type,runtime_min,audience_score,now_showing)
         self.glasses_type=glasses_type
 
+    def to_row(self):
+        row= super().to_row()
+        row["glasses_type"]= self.glasses_type
+        return row
     def __str__(self):
         return super().__str__() + f" Glass type {self.glasses_type}"
 
@@ -47,3 +65,12 @@ class Ticket:
     def __str__(self):
         return f"Ticket ID: {self.ticket_id} | Film ID: {self.film_id} | Viewer: {self.viewer_name} | Seats: {self.seats} | Date: {self.show_date} | Note: {self.note}"
 
+    def to_row(self):   #this will return the dictionary form when called
+        return{
+            "ticket_id": self.ticket_id,
+            "film_id": self.film_id,
+            "viewer_name": self.viewer_name,
+            "seats": self.seats,
+            "show_date": self.show_date,
+            "note": self.note,
+        }
